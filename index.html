@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Manager - Fancy Neumorphic Look</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>👥 User Manager</h1>
+    </div>
+
+    <div class="main">
+        <!-- Left side: Form -->
+        <div class="card neomorph">
+            <h2 class="form-title" id="formHeading">Add New User</h2>
+            <form id="userForm">
+                <input type="hidden" id="hiddenId">
+
+                <div class="form-group">
+                    <label for="userName">Name</label>
+                    <div class="neomorph-inset">
+                        <input type="text" id="userName" class="form-input" placeholder="John Doe" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="userEmail">Email</label>
+                    <div class="neomorph-inset">
+                        <input type="email" id="userEmail" class="form-input" placeholder="someone@email.com" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="userPhone">Phone</label>
+                    <div class="neomorph-inset">
+                        <input type="tel" id="userPhone" class="form-input" placeholder="+1 (555) ...">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="userRole">Role</label>
+                    <div class="neomorph-inset">
+                        <select id="userRole" class="form-input">
+                            <option>User</option>
+                            <option>Admin</option>
+                            <option>Manager</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="neomorph-btn btn-block btn-primary" type="submit" id="saveBtn">Add User</button>
+                <button class="neomorph-btn btn-block" type="button" id="cancelBtn" style="display:none;">Cancel Edit</button>
+            </form>
+        </div>
+
+        <!-- Right side: List -->
+        <div class="card neomorph">
+            <h2 class="list-title">Users (<span id="userCount">0</span>)</h2>
+            <div id="alertBox"></div>
+            <div id="userList"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Confirmation modal -->
+<div class="modal" id="deleteModal">
+    <div class="modal-content neomorph">
+        <h3>Confirm Delete</h3>
+        <p>This can't be undone. Are you sure?</p>
+        <div style="display:flex; gap:10px; justify-content:flex-end;">
+            <button class="neomorph-btn" onclick="toggleDeleteModal(false)">Cancel</button>
+            <button class="neomorph-btn btn-danger" id="confirmDelete">Delete</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
